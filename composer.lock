@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "408adddbc32c11dffc485bf878eb487a",
+    "content-hash": "17fecc9b946f7b9f93b801a6ee8be4af",
     "packages": [
         {
             "name": "bramus/ansi-php",
@@ -771,7 +771,8 @@
                 "issues": "https://github.com/igorw/evenement/issues",
                 "source": "https://github.com/igorw/evenement/tree/v3.0.2"
             },
-            "time": "2023-08-08T05:53:35+00:00"
+            "time": "2023-08-08T05:53:35+00:00",
+            "published-time": "2023-08-08T08:34:49+00:00"
         },
         {
             "name": "eventsauce/object-hydrator",
@@ -2914,7 +2915,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2024-06-11T12:45:25+00:00"
+            "time": "2024-06-11T12:45:25+00:00",
+            "published-time": "2024-06-11T12:48:34+00:00"
         },
         {
             "name": "realodix/change-case",
@@ -5798,16 +5800,16 @@
         },
         {
             "name": "bunny/bunny",
-            "version": "v0.6.0-alpha.4",
+            "version": "v0.6.0-beta.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jakubkulhan/bunny.git",
-                "reference": "29d675881b58f8c6a24872b4837fcb097b566024"
+                "reference": "da1c7aa3ff71da16c4aaec6ee51d2bf1386b2752"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jakubkulhan/bunny/zipball/29d675881b58f8c6a24872b4837fcb097b566024",
-                "reference": "29d675881b58f8c6a24872b4837fcb097b566024",
+                "url": "https://api.github.com/repos/jakubkulhan/bunny/zipball/da1c7aa3ff71da16c4aaec6ee51d2bf1386b2752",
+                "reference": "da1c7aa3ff71da16c4aaec6ee51d2bf1386b2752",
                 "shasum": ""
             },
             "require": {
@@ -5865,9 +5867,10 @@
             ],
             "support": {
                 "issues": "https://github.com/jakubkulhan/bunny/issues",
-                "source": "https://github.com/jakubkulhan/bunny/tree/v0.6.0-alpha.4"
+                "source": "https://github.com/jakubkulhan/bunny/tree/v0.6.0-beta.1"
             },
-            "time": "2026-08-03T18:56:22+00:00"
+            "time": "2026-11-27T19:10:43+00:00",
+            "published-time": "2026-11-29T16:42:16+00:00"
         },
         {
             "name": "colinodell/json5",
@@ -9292,7 +9295,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2022-11-30T15:59:55+00:00"
+            "time": "2022-11-30T15:59:55+00:00",
+            "published-time": "2022-11-30T16:03:35+00:00"
         },
         {
             "name": "react/dns",
@@ -9368,7 +9372,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2025-11-18T19:34:28+00:00"
+            "time": "2025-11-18T19:34:28+00:00",
+            "published-time": "2025-11-18T19:35:06+00:00"
         },
         {
             "name": "react/socket",
@@ -9448,7 +9453,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2025-11-19T20:47:34+00:00"
+            "time": "2025-11-19T20:47:34+00:00",
+            "published-time": "2025-11-19T20:48:23+00:00"
         },
         {
             "name": "rector/rector",
