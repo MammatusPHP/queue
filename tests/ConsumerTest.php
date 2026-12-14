@@ -11,6 +11,10 @@ use Mammatus\DevApp\Queue\Noop;
 use Mammatus\Queue\Contracts\Worker as WorkerContract;
 use Mammatus\Queue\Worker;
 use Mockery;
+use OpenTelemetry\API\Trace\Propagation\TraceContextPropagator;
+use OpenTelemetry\API\Trace\Span;
+use OpenTelemetry\API\Trace\SpanContextValidator;
+use OpenTelemetry\Context\Context;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use React\EventLoop\Loop;
@@ -267,6 +271,42 @@ final class ConsumerTest extends AsyncTestCase
     }
 
     #[Test]
+    public function theTraceOfAMessageEndsWhenRejectingItFails(): void
+    {
+        [$consumer, $container, , $internalConsumer, $logger] = ConsumerFactory::create(ConsumerFactory::CREATE_CONSUMER_EXPECTED);
+        $internalConsumer->expects('reject')->once()->andThrow(new RuntimeException('Channel closed'));
+        $traceIds = [];
+        $logger->expects('log')->with('error', Mockery::pattern('/Channel closed/'), Mockery::any())->once()->andReturnUsing(static function () use (&$traceIds): void {
+            $traceIds[] = Span::getCurrent()->getContext()->getTraceId();
+        });
+        $logger->allows('log')->with(Mockery::not('error'), Mockery::any(), Mockery::any());
+        $worker = Mockery::mock(WorkerContract::class);
+        $worker->expects('perform')->once()->andReturnUsing(static function () use (&$traceIds): never {
+            $traceIds[] = Span::getCurrent()->getContext()->getTraceId();
+
+            throw new RuntimeException('Worker failed');
+        });
+        $container->expects('get')->once()->andReturn($worker);
+        /** @var Deferred<Message> $arrival */
+        $arrival = new Deferred();
+        $scopes  = [];
+        $internalConsumer->expects('receiveNoWait')->once()->andReturnUsing(static function () use ($arrival, &$scopes): Message {
+            /** @phpstan-ignore staticMethod.internal (it has to attach the first context of the fiber) */
+            $scopes[] = Context::getRoot()->activate();
+
+            return self::blockUntil($arrival->promise())();
+        });
+        $message = self::emptyMessage();
+        $message->setHeaders([TraceContextPropagator::TRACEPARENT => '00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01']);
+
+        $promise = $consumer->setupConsumer(new Worker('noop', 1, Noop::class, 'perform', EmptyMessage::class, []));
+        $arrival->resolve($message);
+        $promise->cancel();
+
+        self::assertSame(['4bf92f3577b34da6a3ce929d0e0e4736', SpanContextValidator::INVALID_TRACE], $traceIds);
+    }
+
+    #[Test]
     public function cancellingIsNotLoggedAsAnError(): void
     {
         [$consumer, $container, , $internalConsumer, $logger] = ConsumerFactory::create(ConsumerFactory::CREATE_CONSUMER_EXPECTED);
@@ -287,12 +327,15 @@ final class ConsumerTest extends AsyncTestCase
         $container->expects('get')->once()->andReturn(Mockery::mock(WorkerContract::class));
         $internalConsumer->expects('receiveNoWait')->once()->andThrow(new RuntimeException('Channel closed'));
 
+        // ext-uv counts timers from its last iteration, so give it one to catch up with tests that blocked it
+        await(sleep(0.01));
+
         $startedAt = microtime(true);
         await($consumer->setupConsumer(new Worker('noop', 1, Noop::class, 'perform', EmptyMessage::class, [])));
         $elapsed = microtime(true) - $startedAt;
 
         self::assertGreaterThanOrEqual(0.5, $elapsed);
-        self::assertLessThan(2.0, $elapsed);
+        self::assertLessThan(1.9, $elapsed);
     }
 
     #[Test]

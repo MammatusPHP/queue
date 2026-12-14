@@ -39,11 +39,16 @@ final class ProducerTest extends AsyncTestCase
         })->once();
 
         $producer = new Producer($interOpProducer, new Hydrator(), new JSON());
-        $producer->send(new BeerMessage(
-            'Barcode Turquoise Orange',
-            'Barrel Aged Stout',
-            15,
-        ));
+        $scope    = Context::getRoot()->activate();
+        try {
+            $producer->send(new BeerMessage(
+                'Barcode Turquoise Orange',
+                'Barrel Aged Stout',
+                15,
+            ));
+        } finally {
+            $scope->detach();
+        }
     }
 
     #[Test]

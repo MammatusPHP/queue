@@ -9,11 +9,10 @@ use Mammatus\LifeCycleEvents\Shutdown;
 use Mammatus\Queue\LifeCycle\CloseContext;
 use Mockery;
 use PHPUnit\Framework\Attributes\Test;
-use React\EventLoop\Loop;
-use React\Promise\Deferred;
 use WyriHaximus\AsyncTestUtilities\AsyncTestCase;
 use WyriHaximus\React\PHPUnit\TimeOut;
 
+use function React\Async\async;
 use function React\Async\await;
 
 #[TimeOut(5)]
@@ -22,27 +21,16 @@ final class CloseContextTest extends AsyncTestCase
     #[Test]
     public function shutdown(): void
     {
-        $closeCalled                 = false;
-        $closeCalledBeforeFutureTick = false;
-        $context                     = Mockery::mock(Context::class);
-        $context->allows('close')->once()->andReturnUsing(static function () use (&$closeCalled): void {
-            $closeCalled = true;
-        });
-        $futureTickProcessed = new Deferred();
-
-        Loop::futureTick(static function () use (&$closeCalled, &$closeCalledBeforeFutureTick, $futureTickProcessed): void {
-            if ($closeCalled) {
-                $closeCalledBeforeFutureTick = true;
-            }
-
-            $futureTickProcessed->resolve(null);
+        $events  = [];
+        $context = Mockery::mock(Context::class);
+        $context->allows('close')->once()->andReturnUsing(static function () use (&$events): void {
+            $events[] = 'closed';
         });
 
-        new CloseContext($context)->shutdown(new Shutdown());
+        $shutdown = async(static fn () => new CloseContext($context)->shutdown(new Shutdown()))();
+        $events[] = 'waiting';
+        await($shutdown);
 
-        await($futureTickProcessed->promise());
-
-        self::assertFalse($closeCalledBeforeFutureTick);
-        self::assertTrue($closeCalled);
+        self::assertSame(['waiting', 'closed'], $events);
     }
 }
