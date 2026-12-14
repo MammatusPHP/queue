@@ -12,6 +12,7 @@ use OpenTelemetry\API\Instrumentation\SpanAttribute;
 use OpenTelemetry\API\Instrumentation\WithSpan;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
+use React\Promise\Promise;
 use React\Promise\PromiseInterface;
 use RuntimeException;
 use Throwable;
@@ -38,12 +39,7 @@ final class Consumer implements Listener
     ) {
     }
 
-    public function close(): void
-    {
-        $this->running = false;
-    }
-
-    /** @return PromiseInterface<mixed> */
+    /** @return PromiseInterface<mixed> cancel it to stop consuming */
     public function setupConsumer(Worker $worker): PromiseInterface
     {
         $logger = new ContextLogger($this->logger, [
@@ -72,10 +68,25 @@ final class Consumer implements Listener
                 'index' => $i + 1,
                 'concurrency' => $worker->concurrency,
             ]);
-            $promises[] = async(fn (): bool => $this->consume($worker, $workerInstance, new ContextLogger($logger, ['fiber' => $i])))();
+            $fiberLogger = new ContextLogger($logger, ['fiber' => $i]);
+            // A failing fiber must not settle the returned promise, because a settled promise can't cancel the other fibers anymore
+            $promises[] = async(fn (): bool => $this->consume($worker, $workerInstance, $fiberLogger))()->catch(function (Throwable $error) use ($fiberLogger): void {
+                if (! $this->running) {
+                    return;
+                }
+
+                CallableThrowableLogger::create($fiberLogger)($error);
+            });
         }
 
-        return all($promises);
+        $fibers = all($promises);
+
+        return new Promise(static function (callable $resolve, callable $reject) use ($fibers): void {
+            $fibers->then($resolve, $reject);
+        }, function () use ($fibers): void {
+            $this->running = false;
+            $fibers->cancel();
+        });
     }
 
     private function consume(Worker $worker, WorkerContract $workerInstance, LoggerInterface $baseLogger): true
@@ -86,6 +97,11 @@ final class Consumer implements Listener
             if (! $message instanceof Message) {
                 await(futurePromise());
                 continue;
+            }
+
+            /** @phpstan-ignore booleanNot.alwaysFalse (it can be cancelled while waiting for a message) */
+            if (! $this->running) {
+                return true;
             }
 
             $detach = TraceHeaders::activate($message->getHeaders());
@@ -114,9 +130,21 @@ final class Consumer implements Listener
             $baseLogger->debug('Invoking worker');
             $workerInstance->{$worker->method}($dto);
 
+            if (! $this->running) {
+                $baseLogger->debug('Leaving message unacknowledged, for it to be delivered again');
+
+                return;
+            }
+
             $baseLogger->debug('Acknowledging message');
             $consumer->acknowledge($message);
         } catch (Throwable $error) {
+            if (! $this->running) {
+                $baseLogger->debug('Leaving message unacknowledged, for it to be delivered again');
+
+                return;
+            }
+
             $baseLogger->debug('Rejecting message');
             $consumer->reject($message);
             CallableThrowableLogger::create($baseLogger)($error);
