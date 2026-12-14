@@ -6,7 +6,7 @@
 
 This package has two sides:
 
-**Code generation (Composer plugin):** On every `composer install` or `composer update`, the plugin scans all classes implementing `Mammatus\Queue\Contracts\Worker` that are annotated with `#[Consumer]` or `#[Consumers]` attributes. For each worker/method/DTO combination it generates:
+**Code generation (Composer plugin):** On every `composer install` or `composer update`, the plugin scans all classes implementing `Mammatus\Queue\Contracts\Worker` that have `#[Consumer]` or `#[Consumers]` attributes. For each worker/method/DTO combination it generates:
 
 - A `Consumer` class: a `LifeCycleHandler` that starts and stops the queue consumer
 - A `WorkerFactory` class: factory that creates the `Worker` configuration
@@ -33,7 +33,7 @@ Add the package and enable the plugin in `composer.json`:
 }
 ```
 
-The `"has-workers": true` flag tells the plugin to scan for workers. Without it, no code is generated.
+The `"has-workers": true` flag tells the plugin to scan for workers. Without it, the plugin generates no code.
 
 ## Defining workers
 
@@ -62,7 +62,7 @@ The `#[Consumer]` attribute controls:
 | `concurrency`  | Number of parallel consumers for this queue          |
 | `friendlyName` | Human-readable suffix for generated class names      |
 
-Use `#[Consumers]` to group multiple `#[Consumer]` attributes:
+Use `#[Consumers]` to group more than one `#[Consumer]` attribute:
 
 ```php
 use Mammatus\Queue\Attributes\Consumer;
@@ -82,7 +82,7 @@ final class MultiWorker implements Worker
 }
 ```
 
-Worker methods must be public, accept exactly one parameter, and that parameter must implement `Mammatus\Queue\Contracts\Work`. Union types are supported, and each type in the union is matched against the `dtoClass` in the `#[Consumer]` attribute.
+Worker methods must be public and accept exactly one parameter, with a type implementing `Mammatus\Queue\Contracts\Work`. The plugin supports union types, and matches each type in the union against the `dtoClass` in the `#[Consumer]` attribute.
 
 ## Defining messages
 
@@ -115,7 +115,7 @@ The producer serializes the message, encodes it, injects OpenTelemetry trace hea
 
 ## Generated files
 
-All generated files live in `src/` and are regenerated on every `composer install` or `composer update`:
+All generated files live in `src/`, and the plugin regenerates them on every `composer install` or `composer update`:
 
 | File                              | Purpose                                      |
 |-----------------------------------|----------------------------------------------|
@@ -132,8 +132,10 @@ Do not edit these files manually; they will be overwritten on the next Composer 
 
 The MIT License (MIT)
 
-Copyright (c) 2026 Cees-Jan Kiewiet
+Copyright © 2026 Cees-Jan Kiewiet
 
+<!-- vale proselint.CurlyQuotes = NO -->
+<!-- vale write-good = NO -->
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -144,6 +146,7 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
+<!-- vale neighbor.AllCapsProse = NO -->
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -151,3 +154,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+<!-- vale neighbor.AllCapsProse = yes -->
+<!-- vale write-good = yes -->
+<!-- vale proselint.CurlyQuotes = yes -->

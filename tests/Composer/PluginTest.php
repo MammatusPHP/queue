@@ -11,8 +11,10 @@ use Mammatus\Queue\Composer\Collector;
 use Mammatus\Queue\Composer\Item;
 use Mammatus\Queue\Composer\Plugin;
 use Mammatus\Tests\Queue\Composer\Fixture\SplitOutWorker;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Roave\BetterReflection\Reflection\ReflectionClass;
+use WyriHaximus\Composer\GenerativePluginTooling\Helper\TwigFileDoesNotExist;
 use WyriHaximus\Composer\GenerativePluginTooling\Item as ItemContract;
 use WyriHaximus\TestUtilities\TestCase;
 
@@ -24,6 +26,8 @@ use function glob;
 use function mkdir;
 use function preg_match;
 use function strpos;
+use function touch;
+use function unlink;
 
 use const DIRECTORY_SEPARATOR;
 
@@ -139,6 +143,33 @@ final class PluginTest extends TestCase
         $hydratorContents = file_get_contents($tmpDir . 'src' . DIRECTORY_SEPARATOR . 'Hydrator.php');
         self::assertIsString($hydratorContents);
         self::assertStringContainsString('EmptyMessage', $hydratorContents);
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function providePreviouslyGeneratedFiles(): iterable
+    {
+        yield 'consumer' => ['Consumer/Stale.php'];
+        yield 'kubernetes' => ['Kubernetes/Stale.php'];
+        yield 'hydrator' => ['Hydrator.php'];
+        yield 'producer' => ['Producer.php'];
+    }
+
+    /** Compiling overwrites the hydrator and the producer, so it has to fail before that to expose a stale one */
+    #[Test]
+    #[DataProvider('providePreviouslyGeneratedFiles')]
+    public function compileLeavesNoPreviouslyGeneratedFilesBehindWhenItFails(string $file): void
+    {
+        $tmpDir = $this->setUpCompileProject();
+        touch($tmpDir . 'src/' . $file);
+        unlink($tmpDir . 'etc/generated_templates/Producer.php.twig');
+
+        self::expectException(TwigFileDoesNotExist::class);
+
+        try {
+            new Plugin()->compile($tmpDir);
+        } finally {
+            self::assertFileDoesNotExist($tmpDir . 'src/' . $file);
+        }
     }
 
     private function setUpCompileProject(): string

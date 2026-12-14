@@ -63,18 +63,22 @@ final class TraceHeadersTest extends TestCase
     }
 
     #[Test]
-    public function activateWithoutHeadersLeavesContextUntouched(): void
+    public function activateWithoutHeadersDoesNotInheritTheActiveTrace(): void
     {
-        $before = Span::fromContext(Context::getCurrent())->getContext();
+        $scope  = Span::wrap(SpanContext::create(
+            '4bf92f3577b34da6a3ce929d0e0e4736',
+            '00f067aa0ba902b7',
+            TraceFlags::SAMPLED,
+        ))->storeInContext(Context::getCurrent())->activate();
         $detach = TraceHeaders::activate([]);
 
         try {
-            $during = Span::fromContext(Context::getCurrent())->getContext();
+            $spanContext = Span::getCurrent()->getContext();
         } finally {
             $detach();
+            $scope->detach();
         }
 
-        self::assertSame($before->getTraceId(), $during->getTraceId());
-        self::assertSame($before->getSpanId(), $during->getSpanId());
+        self::assertFalse($spanContext->isValid());
     }
 }
