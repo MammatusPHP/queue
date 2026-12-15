@@ -35,6 +35,7 @@
         "Mammatus\\Kubernetes\\Events\\Helm\\Values\\Registry\\Service": "vendor\/mammatus\/kubernetes-events\/src\/Helm\/Values\/Registry\/Service.php",
         "Mammatus\\Kubernetes\\Events\\Helm\\Values\\ValuesFile": "vendor\/mammatus\/kubernetes-events\/src\/Helm\/Values\/ValuesFile.php",
         "Mammatus\\LifeCycle\\Container": "vendor\/mammatus\/app\/src\/LifeCycle\/Container.php",
+        "Mammatus\\LifeCycle\\Intel": "vendor\/mammatus\/app\/src\/LifeCycle\/Intel.php",
         "Mammatus\\LifeCycle\\Output": "vendor\/mammatus\/app\/src\/LifeCycle\/Output.php",
         "Mammatus\\LifeCycle\\Signals": "vendor\/mammatus\/app\/src\/LifeCycle\/Signals.php",
         "Mammatus\\Queue\\Composer\\Collector": "src\/Composer\/Collector.php",
@@ -105,6 +106,7 @@
         "2f54ff4ddbc7f8783ca1694484f90e80": false,
         "2f68866b14328db05af81c9110184e9b": false,
         "2f88e5c9c6d2ad3b1fa9bf03cd54b17d": false,
+        "334f309f21c32a0c94fc0563e6407147": false,
         "3631b099a4658734073e630bc2ea776e": true,
         "367fdcef372dc99468c2b8d5d71508b3": true,
         "36e78fc9bfa70ba5fbe084a0fb7c6117": true,
@@ -114,6 +116,7 @@
         "3a57fd27312dc3ff1dc4a1b306ba4b80": false,
         "3adcbb888ab9b08c711f500a645ef78c": false,
         "3d00ab67dddae403d1d047e2b83ae479": false,
+        "3de9ab98602bb8f97f968c1ce2e80dde": true,
         "3df0e3e80decb3f1d695a3a1ef5f1026": false,
         "3f0c93fa168cdf649f65394f39f9afcc": false,
         "3f103fdda1d16988838e2ed919e38bf2": true,
@@ -170,6 +173,7 @@
         "942a4a9ede1e817655313c448ea04f80": false,
         "96623d3ec8535b6e322172a3e6a6ace2": false,
         "96fa684720fc83bc51be0d9506a3b29a": false,
+        "984bf5973ed0b52098a025a7260dcd38": true,
         "99024a89d8f1c3d8c8e843158be6b47d": false,
         "99b31cf07dfd43b41016a4451f17abf2": false,
         "99baada49b1c789b9621238f6cb7fd9c": false,
@@ -290,15 +294,15 @@
         "mammatus\/queue": {
             "Mammatus\\DevApp\\Queue\\Bar": {
                 "Mammatus\\Queue\\Composer\\Collector": [
-                    "TzoyODoiTWFtbWF0dXNcUXVldWVcQ29tcG9zZXJcSXRlbSI6OTp7czo0OiJoYXNoIjtzOjMyOiJlNTQyNDRkNWFmOGUwMTY2NThkYWE5MjlkMzZjMTkzNSI7czo1OiJjbGFzcyI7czoyNToiTWFtbWF0dXNcRGV2QXBwXFF1ZXVlXEJhciI7czo2OiJtZXRob2QiO3M6NToicm91bmQiO3M6ODoiZHRvQ2xhc3MiO3M6MzM6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxCZWVyTWVzc2FnZSI7czoxNDoiZ2VuZXJhdGVkSW5kZXgiO3M6OTc6Im1hbW1hdHVzLWRldi1hcHAtcXVldWUtYmFyLXZpYS1yb3VuZC1mb3Itbm9vcC13aXRoLW1hbW1hdHVzLWRldi1hcHAtcXVldWUtYmVlci1tZXNzYWdlLWFzLXZvbC12b2wiO3M6MzA6ImdlbmVyYXRlQ2xhc3Nlc0NsYXNzTmFtZVN1ZmZpeCI7czo3NjoiTWFtbWF0dXNEZXZBcHBRdWV1ZUJhclZpYVJvdW5kRm9yTm9vcFdpdGhNYW1tYXR1c0RldkFwcFF1ZXVlQmVlck1lc3NhZ2VBc1ZvbCI7czo5OiJncm91cE5hbWUiO3M6MjE6InF1ZXVlLXdvcmtlci1ub29wLXZvbCI7czo4OiJjb25zdW1lciI7TzozNDoiTWFtbWF0dXNcUXVldWVcQXR0cmlidXRlc1xDb25zdW1lciI6NTp7czo2OiJhZGRPbnMiO2E6Mjp7aTowO086NDA6Ik1hbW1hdHVzXEt1YmVybmV0ZXNcQXR0cmlidXRlc1xSZXNvdXJjZXMiOjI6e3M6MzoiY3B1IjtpOjE7czo2OiJtZW1vcnkiO2k6Mjt9aToxO086NDg6Ik1hbW1hdHVzXEt1YmVybmV0ZXNcQXR0cmlidXRlc1xQcmlvcml0eUNsYXNzTmFtZSI6MTp7czoxNzoicHJpb3JpdHlDbGFzc05hbWUiO3M6MTQ6InJ1bi1mb3Jlc3QtcnVuIjt9fXM6MTI6ImZyaWVuZGx5TmFtZSI7czozOiJ2b2wiO3M6NToicXVldWUiO3M6NDoibm9vcCI7czo4OiJkdG9DbGFzcyI7czozMzoiTWFtbWF0dXNcRGV2QXBwXFF1ZXVlXEJlZXJNZXNzYWdlIjtzOjExOiJjb25jdXJyZW5jeSI7aToxO31zOjQ6InR5cGUiO0U6Mjc6Ik1hbW1hdHVzXEdyb3Vwc1xUeXBlOkRhZW1vbiI7fQ==",
-                    "TzoyODoiTWFtbWF0dXNcUXVldWVcQ29tcG9zZXJcSXRlbSI6OTp7czo0OiJoYXNoIjtzOjMyOiI1MGEzYTEyNDU4OTAyYzRmNGU1NmMyM2E0MzUzODg4NCI7czo1OiJjbGFzcyI7czoyNToiTWFtbWF0dXNcRGV2QXBwXFF1ZXVlXEJhciI7czo2OiJtZXRob2QiO3M6NToicm91bmQiO3M6ODoiZHRvQ2xhc3MiO3M6MzQ6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxFbXB0eU1lc3NhZ2UiO3M6MTQ6ImdlbmVyYXRlZEluZGV4IjtzOjEwMDoibWFtbWF0dXMtZGV2LWFwcC1xdWV1ZS1iYXItdmlhLXJvdW5kLWZvci1ub29wLXdpdGgtbWFtbWF0dXMtZGV2LWFwcC1xdWV1ZS1lbXB0eS1tZXNzYWdlLWFzLWxlZWctbGVlZyI7czozMDoiZ2VuZXJhdGVDbGFzc2VzQ2xhc3NOYW1lU3VmZml4IjtzOjc4OiJNYW1tYXR1c0RldkFwcFF1ZXVlQmFyVmlhUm91bmRGb3JOb29wV2l0aE1hbW1hdHVzRGV2QXBwUXVldWVFbXB0eU1lc3NhZ2VBc0xlZWciO3M6OToiZ3JvdXBOYW1lIjtzOjIyOiJxdWV1ZS13b3JrZXItbm9vcC1sZWVnIjtzOjg6ImNvbnN1bWVyIjtPOjM0OiJNYW1tYXR1c1xRdWV1ZVxBdHRyaWJ1dGVzXENvbnN1bWVyIjo1OntzOjY6ImFkZE9ucyI7YToxOntpOjA7Tzo0ODoiTWFtbWF0dXNcS3ViZXJuZXRlc1xBdHRyaWJ1dGVzXFByaW9yaXR5Q2xhc3NOYW1lIjoxOntzOjE3OiJwcmlvcml0eUNsYXNzTmFtZSI7czoxNDoicnVuLWZvcmVzdC1ydW4iO319czoxMjoiZnJpZW5kbHlOYW1lIjtzOjQ6ImxlZWciO3M6NToicXVldWUiO3M6NDoibm9vcCI7czo4OiJkdG9DbGFzcyI7czozNDoiTWFtbWF0dXNcRGV2QXBwXFF1ZXVlXEVtcHR5TWVzc2FnZSI7czoxMToiY29uY3VycmVuY3kiO2k6MTt9czo0OiJ0eXBlIjtFOjI3OiJNYW1tYXR1c1xHcm91cHNcVHlwZTpEYWVtb24iO30="
+                    "TzoyODoiTWFtbWF0dXNcUXVldWVcQ29tcG9zZXJcSXRlbSI6MTA6e3M6NDoiaGFzaCI7czozMjoiZTU0MjQ0ZDVhZjhlMDE2NjU4ZGFhOTI5ZDM2YzE5MzUiO3M6NToiY2xhc3MiO3M6MjU6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxCYXIiO3M6NjoibWV0aG9kIjtzOjU6InJvdW5kIjtzOjg6ImR0b0NsYXNzIjtzOjMzOiJNYW1tYXR1c1xEZXZBcHBcUXVldWVcQmVlck1lc3NhZ2UiO3M6MTQ6ImdlbmVyYXRlZEluZGV4IjtzOjk3OiJtYW1tYXR1cy1kZXYtYXBwLXF1ZXVlLWJhci12aWEtcm91bmQtZm9yLW5vb3Atd2l0aC1tYW1tYXR1cy1kZXYtYXBwLXF1ZXVlLWJlZXItbWVzc2FnZS1hcy12b2wtdm9sIjtzOjMwOiJnZW5lcmF0ZUNsYXNzZXNDbGFzc05hbWVTdWZmaXgiO3M6NzY6Ik1hbW1hdHVzRGV2QXBwUXVldWVCYXJWaWFSb3VuZEZvck5vb3BXaXRoTWFtbWF0dXNEZXZBcHBRdWV1ZUJlZXJNZXNzYWdlQXNWb2wiO3M6OToiZ3JvdXBOYW1lIjtzOjIxOiJxdWV1ZS13b3JrZXItbm9vcC12b2wiO3M6ODoiY29uc3VtZXIiO086MzQ6Ik1hbW1hdHVzXFF1ZXVlXEF0dHJpYnV0ZXNcQ29uc3VtZXIiOjU6e3M6NjoiYWRkT25zIjthOjI6e2k6MDtPOjQwOiJNYW1tYXR1c1xLdWJlcm5ldGVzXEF0dHJpYnV0ZXNcUmVzb3VyY2VzIjoyOntzOjM6ImNwdSI7aToxO3M6NjoibWVtb3J5IjtpOjI7fWk6MTtPOjQ4OiJNYW1tYXR1c1xLdWJlcm5ldGVzXEF0dHJpYnV0ZXNcUHJpb3JpdHlDbGFzc05hbWUiOjE6e3M6MTc6InByaW9yaXR5Q2xhc3NOYW1lIjtzOjE0OiJydW4tZm9yZXN0LXJ1biI7fX1zOjEyOiJmcmllbmRseU5hbWUiO3M6Mzoidm9sIjtzOjU6InF1ZXVlIjtzOjQ6Im5vb3AiO3M6ODoiZHRvQ2xhc3MiO3M6MzM6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxCZWVyTWVzc2FnZSI7czoxMToiY29uY3VycmVuY3kiO2k6MTt9czo0OiJ0eXBlIjtFOjI3OiJNYW1tYXR1c1xHcm91cHNcVHlwZTpEYWVtb24iO3M6MjA6InNpbmdsZUFjdGl2ZUNvbnN1bWVyIjtiOjA7fQ==",
+                    "TzoyODoiTWFtbWF0dXNcUXVldWVcQ29tcG9zZXJcSXRlbSI6MTA6e3M6NDoiaGFzaCI7czozMjoiNTBhM2ExMjQ1ODkwMmM0ZjRlNTZjMjNhNDM1Mzg4ODQiO3M6NToiY2xhc3MiO3M6MjU6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxCYXIiO3M6NjoibWV0aG9kIjtzOjU6InJvdW5kIjtzOjg6ImR0b0NsYXNzIjtzOjM0OiJNYW1tYXR1c1xEZXZBcHBcUXVldWVcRW1wdHlNZXNzYWdlIjtzOjE0OiJnZW5lcmF0ZWRJbmRleCI7czoxMDA6Im1hbW1hdHVzLWRldi1hcHAtcXVldWUtYmFyLXZpYS1yb3VuZC1mb3Itbm9vcC13aXRoLW1hbW1hdHVzLWRldi1hcHAtcXVldWUtZW1wdHktbWVzc2FnZS1hcy1sZWVnLWxlZWciO3M6MzA6ImdlbmVyYXRlQ2xhc3Nlc0NsYXNzTmFtZVN1ZmZpeCI7czo3ODoiTWFtbWF0dXNEZXZBcHBRdWV1ZUJhclZpYVJvdW5kRm9yTm9vcFdpdGhNYW1tYXR1c0RldkFwcFF1ZXVlRW1wdHlNZXNzYWdlQXNMZWVnIjtzOjk6Imdyb3VwTmFtZSI7czoyMjoicXVldWUtd29ya2VyLW5vb3AtbGVlZyI7czo4OiJjb25zdW1lciI7TzozNDoiTWFtbWF0dXNcUXVldWVcQXR0cmlidXRlc1xDb25zdW1lciI6NTp7czo2OiJhZGRPbnMiO2E6MTp7aTowO086NDg6Ik1hbW1hdHVzXEt1YmVybmV0ZXNcQXR0cmlidXRlc1xQcmlvcml0eUNsYXNzTmFtZSI6MTp7czoxNzoicHJpb3JpdHlDbGFzc05hbWUiO3M6MTQ6InJ1bi1mb3Jlc3QtcnVuIjt9fXM6MTI6ImZyaWVuZGx5TmFtZSI7czo0OiJsZWVnIjtzOjU6InF1ZXVlIjtzOjQ6Im5vb3AiO3M6ODoiZHRvQ2xhc3MiO3M6MzQ6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxFbXB0eU1lc3NhZ2UiO3M6MTE6ImNvbmN1cnJlbmN5IjtpOjE7fXM6NDoidHlwZSI7RToyNzoiTWFtbWF0dXNcR3JvdXBzXFR5cGU6RGFlbW9uIjtzOjIwOiJzaW5nbGVBY3RpdmVDb25zdW1lciI7YjowO30="
                 ]
             },
             "Mammatus\\DevApp\\Queue\\Noop": {
                 "Mammatus\\Queue\\Composer\\Collector": [
-                    "TzoyODoiTWFtbWF0dXNcUXVldWVcQ29tcG9zZXJcSXRlbSI6OTp7czo0OiJoYXNoIjtzOjMyOiIzNGJjMzVjM2IyNWZmNTRjNTk5NWY4NzllNzhiNGQzZiI7czo1OiJjbGFzcyI7czoyNjoiTWFtbWF0dXNcRGV2QXBwXFF1ZXVlXE5vb3AiO3M6NjoibWV0aG9kIjtzOjc6InBlcmZvcm0iO3M6ODoiZHRvQ2xhc3MiO3M6MzQ6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxFbXB0eU1lc3NhZ2UiO3M6MTQ6ImdlbmVyYXRlZEluZGV4IjtzOjEyMzoibWFtbWF0dXMtZGV2LWFwcC1xdWV1ZS1ub29wLXZpYS1wZXJmb3JtLWZvci1ub29wLXdpdGgtbWFtbWF0dXMtZGV2LWFwcC1xdWV1ZS1lbXB0eS1tZXNzYWdlLTM0YmMzNWMzYjI1ZmY1NGM1OTk1Zjg3OWU3OGI0ZDNmIjtzOjMwOiJnZW5lcmF0ZUNsYXNzZXNDbGFzc05hbWVTdWZmaXgiO3M6NzU6Ik1hbW1hdHVzRGV2QXBwUXVldWVOb29wVmlhUGVyZm9ybUZvck5vb3BXaXRoTWFtbWF0dXNEZXZBcHBRdWV1ZUVtcHR5TWVzc2FnZSI7czo5OiJncm91cE5hbWUiO3M6NTA6InF1ZXVlLXdvcmtlci1ub29wLTM0YmMzNWMzYjI1ZmY1NGM1OTk1Zjg3OWU3OGI0ZDNmIjtzOjg6ImNvbnN1bWVyIjtPOjM0OiJNYW1tYXR1c1xRdWV1ZVxBdHRyaWJ1dGVzXENvbnN1bWVyIjo1OntzOjY6ImFkZE9ucyI7YTowOnt9czoxMjoiZnJpZW5kbHlOYW1lIjtzOjA6IiI7czo1OiJxdWV1ZSI7czo0OiJub29wIjtzOjg6ImR0b0NsYXNzIjtzOjM0OiJNYW1tYXR1c1xEZXZBcHBcUXVldWVcRW1wdHlNZXNzYWdlIjtzOjExOiJjb25jdXJyZW5jeSI7aToxO31zOjQ6InR5cGUiO0U6Mjc6Ik1hbW1hdHVzXEdyb3Vwc1xUeXBlOkRhZW1vbiI7fQ==",
-                    "TzoyODoiTWFtbWF0dXNcUXVldWVcQ29tcG9zZXJcSXRlbSI6OTp7czo0OiJoYXNoIjtzOjMyOiJkY2U2ZGE3N2U5ZWNjNmQ5MDQyMzJkMmYzYWNhZTdiNSI7czo1OiJjbGFzcyI7czoyNjoiTWFtbWF0dXNcRGV2QXBwXFF1ZXVlXE5vb3AiO3M6NjoibWV0aG9kIjtzOjc6InBlcmZvcm0iO3M6ODoiZHRvQ2xhc3MiO3M6MzQ6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxFbXB0eU1lc3NhZ2UiO3M6MTQ6ImdlbmVyYXRlZEluZGV4IjtzOjEwNjoibWFtbWF0dXMtZGV2LWFwcC1xdWV1ZS1ub29wLXZpYS1wZXJmb3JtLWZvci1ub29wLXdpdGgtbWFtbWF0dXMtZGV2LWFwcC1xdWV1ZS1lbXB0eS1tZXNzYWdlLWFzLW5vb3AyLW5vb3AtMiI7czozMDoiZ2VuZXJhdGVDbGFzc2VzQ2xhc3NOYW1lU3VmZml4IjtzOjgyOiJNYW1tYXR1c0RldkFwcFF1ZXVlTm9vcFZpYVBlcmZvcm1Gb3JOb29wV2l0aE1hbW1hdHVzRGV2QXBwUXVldWVFbXB0eU1lc3NhZ2VBc05vb3AyIjtzOjk6Imdyb3VwTmFtZSI7czoyNDoicXVldWUtd29ya2VyLW5vb3Atbm9vcC0yIjtzOjg6ImNvbnN1bWVyIjtPOjM0OiJNYW1tYXR1c1xRdWV1ZVxBdHRyaWJ1dGVzXENvbnN1bWVyIjo1OntzOjY6ImFkZE9ucyI7YTowOnt9czoxMjoiZnJpZW5kbHlOYW1lIjtzOjY6Im5vb3BfMiI7czo1OiJxdWV1ZSI7czo0OiJub29wIjtzOjg6ImR0b0NsYXNzIjtzOjM0OiJNYW1tYXR1c1xEZXZBcHBcUXVldWVcRW1wdHlNZXNzYWdlIjtzOjExOiJjb25jdXJyZW5jeSI7aToyO31zOjQ6InR5cGUiO0U6Mjc6Ik1hbW1hdHVzXEdyb3Vwc1xUeXBlOkRhZW1vbiI7fQ==",
-                    "TzoyODoiTWFtbWF0dXNcUXVldWVcQ29tcG9zZXJcSXRlbSI6OTp7czo0OiJoYXNoIjtzOjMyOiIxODZjNzgwMWI0ZjdiZjFjYzkwNzVmMDg5MjBkN2I3ZCI7czo1OiJjbGFzcyI7czoyNjoiTWFtbWF0dXNcRGV2QXBwXFF1ZXVlXE5vb3AiO3M6NjoibWV0aG9kIjtzOjc6InBlcmZvcm0iO3M6ODoiZHRvQ2xhc3MiO3M6MzQ6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxFbXB0eU1lc3NhZ2UiO3M6MTQ6ImdlbmVyYXRlZEluZGV4IjtzOjEwNjoibWFtbWF0dXMtZGV2LWFwcC1xdWV1ZS1ub29wLXZpYS1wZXJmb3JtLWZvci1ub29wLXdpdGgtbWFtbWF0dXMtZGV2LWFwcC1xdWV1ZS1lbXB0eS1tZXNzYWdlLWFzLW5vb3AzLW5vb3AtMyI7czozMDoiZ2VuZXJhdGVDbGFzc2VzQ2xhc3NOYW1lU3VmZml4IjtzOjgyOiJNYW1tYXR1c0RldkFwcFF1ZXVlTm9vcFZpYVBlcmZvcm1Gb3JOb29wV2l0aE1hbW1hdHVzRGV2QXBwUXVldWVFbXB0eU1lc3NhZ2VBc05vb3AzIjtzOjk6Imdyb3VwTmFtZSI7czoyNDoicXVldWUtd29ya2VyLW5vb3Atbm9vcC0zIjtzOjg6ImNvbnN1bWVyIjtPOjM0OiJNYW1tYXR1c1xRdWV1ZVxBdHRyaWJ1dGVzXENvbnN1bWVyIjo1OntzOjY6ImFkZE9ucyI7YTowOnt9czoxMjoiZnJpZW5kbHlOYW1lIjtzOjY6Im5vb3BfMyI7czo1OiJxdWV1ZSI7czo0OiJub29wIjtzOjg6ImR0b0NsYXNzIjtzOjM0OiJNYW1tYXR1c1xEZXZBcHBcUXVldWVcRW1wdHlNZXNzYWdlIjtzOjExOiJjb25jdXJyZW5jeSI7aTozO31zOjQ6InR5cGUiO0U6Mjc6Ik1hbW1hdHVzXEdyb3Vwc1xUeXBlOkRhZW1vbiI7fQ=="
+                    "TzoyODoiTWFtbWF0dXNcUXVldWVcQ29tcG9zZXJcSXRlbSI6MTA6e3M6NDoiaGFzaCI7czozMjoiMzRiYzM1YzNiMjVmZjU0YzU5OTVmODc5ZTc4YjRkM2YiO3M6NToiY2xhc3MiO3M6MjY6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxOb29wIjtzOjY6Im1ldGhvZCI7czo3OiJwZXJmb3JtIjtzOjg6ImR0b0NsYXNzIjtzOjM0OiJNYW1tYXR1c1xEZXZBcHBcUXVldWVcRW1wdHlNZXNzYWdlIjtzOjE0OiJnZW5lcmF0ZWRJbmRleCI7czoxMjM6Im1hbW1hdHVzLWRldi1hcHAtcXVldWUtbm9vcC12aWEtcGVyZm9ybS1mb3Itbm9vcC13aXRoLW1hbW1hdHVzLWRldi1hcHAtcXVldWUtZW1wdHktbWVzc2FnZS0zNGJjMzVjM2IyNWZmNTRjNTk5NWY4NzllNzhiNGQzZiI7czozMDoiZ2VuZXJhdGVDbGFzc2VzQ2xhc3NOYW1lU3VmZml4IjtzOjc1OiJNYW1tYXR1c0RldkFwcFF1ZXVlTm9vcFZpYVBlcmZvcm1Gb3JOb29wV2l0aE1hbW1hdHVzRGV2QXBwUXVldWVFbXB0eU1lc3NhZ2UiO3M6OToiZ3JvdXBOYW1lIjtzOjUwOiJxdWV1ZS13b3JrZXItbm9vcC0zNGJjMzVjM2IyNWZmNTRjNTk5NWY4NzllNzhiNGQzZiI7czo4OiJjb25zdW1lciI7TzozNDoiTWFtbWF0dXNcUXVldWVcQXR0cmlidXRlc1xDb25zdW1lciI6NTp7czo2OiJhZGRPbnMiO2E6MDp7fXM6MTI6ImZyaWVuZGx5TmFtZSI7czowOiIiO3M6NToicXVldWUiO3M6NDoibm9vcCI7czo4OiJkdG9DbGFzcyI7czozNDoiTWFtbWF0dXNcRGV2QXBwXFF1ZXVlXEVtcHR5TWVzc2FnZSI7czoxMToiY29uY3VycmVuY3kiO2k6MTt9czo0OiJ0eXBlIjtFOjI3OiJNYW1tYXR1c1xHcm91cHNcVHlwZTpEYWVtb24iO3M6MjA6InNpbmdsZUFjdGl2ZUNvbnN1bWVyIjtiOjA7fQ==",
+                    "TzoyODoiTWFtbWF0dXNcUXVldWVcQ29tcG9zZXJcSXRlbSI6MTA6e3M6NDoiaGFzaCI7czozMjoiZGNlNmRhNzdlOWVjYzZkOTA0MjMyZDJmM2FjYWU3YjUiO3M6NToiY2xhc3MiO3M6MjY6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxOb29wIjtzOjY6Im1ldGhvZCI7czo3OiJwZXJmb3JtIjtzOjg6ImR0b0NsYXNzIjtzOjM0OiJNYW1tYXR1c1xEZXZBcHBcUXVldWVcRW1wdHlNZXNzYWdlIjtzOjE0OiJnZW5lcmF0ZWRJbmRleCI7czoxMDY6Im1hbW1hdHVzLWRldi1hcHAtcXVldWUtbm9vcC12aWEtcGVyZm9ybS1mb3Itbm9vcC13aXRoLW1hbW1hdHVzLWRldi1hcHAtcXVldWUtZW1wdHktbWVzc2FnZS1hcy1ub29wMi1ub29wLTIiO3M6MzA6ImdlbmVyYXRlQ2xhc3Nlc0NsYXNzTmFtZVN1ZmZpeCI7czo4MjoiTWFtbWF0dXNEZXZBcHBRdWV1ZU5vb3BWaWFQZXJmb3JtRm9yTm9vcFdpdGhNYW1tYXR1c0RldkFwcFF1ZXVlRW1wdHlNZXNzYWdlQXNOb29wMiI7czo5OiJncm91cE5hbWUiO3M6MjQ6InF1ZXVlLXdvcmtlci1ub29wLW5vb3AtMiI7czo4OiJjb25zdW1lciI7TzozNDoiTWFtbWF0dXNcUXVldWVcQXR0cmlidXRlc1xDb25zdW1lciI6NTp7czo2OiJhZGRPbnMiO2E6MDp7fXM6MTI6ImZyaWVuZGx5TmFtZSI7czo2OiJub29wXzIiO3M6NToicXVldWUiO3M6NDoibm9vcCI7czo4OiJkdG9DbGFzcyI7czozNDoiTWFtbWF0dXNcRGV2QXBwXFF1ZXVlXEVtcHR5TWVzc2FnZSI7czoxMToiY29uY3VycmVuY3kiO2k6Mjt9czo0OiJ0eXBlIjtFOjI3OiJNYW1tYXR1c1xHcm91cHNcVHlwZTpEYWVtb24iO3M6MjA6InNpbmdsZUFjdGl2ZUNvbnN1bWVyIjtiOjA7fQ==",
+                    "TzoyODoiTWFtbWF0dXNcUXVldWVcQ29tcG9zZXJcSXRlbSI6MTA6e3M6NDoiaGFzaCI7czozMjoiMTg2Yzc4MDFiNGY3YmYxY2M5MDc1ZjA4OTIwZDdiN2QiO3M6NToiY2xhc3MiO3M6MjY6Ik1hbW1hdHVzXERldkFwcFxRdWV1ZVxOb29wIjtzOjY6Im1ldGhvZCI7czo3OiJwZXJmb3JtIjtzOjg6ImR0b0NsYXNzIjtzOjM0OiJNYW1tYXR1c1xEZXZBcHBcUXVldWVcRW1wdHlNZXNzYWdlIjtzOjE0OiJnZW5lcmF0ZWRJbmRleCI7czoxMDY6Im1hbW1hdHVzLWRldi1hcHAtcXVldWUtbm9vcC12aWEtcGVyZm9ybS1mb3Itbm9vcC13aXRoLW1hbW1hdHVzLWRldi1hcHAtcXVldWUtZW1wdHktbWVzc2FnZS1hcy1ub29wMy1ub29wLTMiO3M6MzA6ImdlbmVyYXRlQ2xhc3Nlc0NsYXNzTmFtZVN1ZmZpeCI7czo4MjoiTWFtbWF0dXNEZXZBcHBRdWV1ZU5vb3BWaWFQZXJmb3JtRm9yTm9vcFdpdGhNYW1tYXR1c0RldkFwcFF1ZXVlRW1wdHlNZXNzYWdlQXNOb29wMyI7czo5OiJncm91cE5hbWUiO3M6MjQ6InF1ZXVlLXdvcmtlci1ub29wLW5vb3AtMyI7czo4OiJjb25zdW1lciI7TzozNDoiTWFtbWF0dXNcUXVldWVcQXR0cmlidXRlc1xDb25zdW1lciI6NTp7czo2OiJhZGRPbnMiO2E6MDp7fXM6MTI6ImZyaWVuZGx5TmFtZSI7czo2OiJub29wXzMiO3M6NToicXVldWUiO3M6NDoibm9vcCI7czo4OiJkdG9DbGFzcyI7czozNDoiTWFtbWF0dXNcRGV2QXBwXFF1ZXVlXEVtcHR5TWVzc2FnZSI7czoxMToiY29uY3VycmVuY3kiO2k6Mzt9czo0OiJ0eXBlIjtFOjI3OiJNYW1tYXR1c1xHcm91cHNcVHlwZTpEYWVtb24iO3M6MjA6InNpbmdsZUFjdGl2ZUNvbnN1bWVyIjtiOjA7fQ=="
                 ]
             },
             "Mammatus\\DevApp\\Queue\\OHellNo": {
@@ -321,6 +325,11 @@
             "Mammatus\\LifeCycle\\Container": {
                 "WyriHaximus\\Broadcast\\Composer\\Collector": [
                     "TzozOToiV3lyaUhheGltdXNcQnJvYWRjYXN0XENvbXBvc2VyXExpc3RlbmVyIjo1OntzOjU6ImV2ZW50IjtzOjMwOiJNYW1tYXR1c1xMaWZlQ3ljbGVFdmVudHNcQnVpbGQiO3M6NToiY2xhc3MiO3M6Mjg6Ik1hbW1hdHVzXExpZmVDeWNsZVxDb250YWluZXIiO3M6NjoibWV0aG9kIjtzOjY6ImhhbmRsZSI7czo2OiJzdGF0aWMiO2I6MDtzOjU6ImFzeW5jIjtiOjA7fQ=="
+                ]
+            },
+            "Mammatus\\LifeCycle\\Intel": {
+                "WyriHaximus\\Broadcast\\Composer\\Collector": [
+                    "TzozOToiV3lyaUhheGltdXNcQnJvYWRjYXN0XENvbXBvc2VyXExpc3RlbmVyIjo1OntzOjU6ImV2ZW50IjtzOjMxOiJNYW1tYXR1c1xMaWZlQ3ljbGVFdmVudHNcS2VybmVsIjtzOjU6ImNsYXNzIjtzOjI0OiJNYW1tYXR1c1xMaWZlQ3ljbGVcSW50ZWwiO3M6NjoibWV0aG9kIjtzOjY6ImhhbmRsZSI7czo2OiJzdGF0aWMiO2I6MDtzOjU6ImFzeW5jIjtiOjA7fQ=="
                 ]
             },
             "Mammatus\\LifeCycle\\Output": {
@@ -371,14 +380,14 @@
         }
     },
     "failedReflections": [
-        "Mammatus\\Queue\\Encoder\\InvalidJSON",
         "Mammatus\\Queue\\Encoder\\InvalidJSONArray",
+        "Mammatus\\Queue\\Encoder\\InvalidJSON",
         "Mammatus\\Queue\\Composer\\CodeGenerator",
-        "Mammatus\\Composer\\ContainerCompiler",
-        "MammatusGeneratedCompiledContainer",
         "Mammatus\\ExitCode",
-        "Mammatus\\Groups\\Composer\\Installer",
+        "MammatusGeneratedCompiledContainer",
+        "Mammatus\\Composer\\ContainerCompiler",
         "Mammatus\\Groups\\Type",
+        "Mammatus\\Groups\\Composer\\Installer",
         "Mammatus\\Kubernetes\\Events\\Helm\\Values\\Registry\\Section",
         "WyriHaximus\\Broadcast\\Composer\\Installer"
     ],
@@ -388,35 +397,35 @@
         "etc\/dev-app\/EmptyMessage.php": "7a75a4573a3190b03b0b2100cfe92795",
         "etc\/dev-app\/Noop.php": "f76260f7bf0ae94970504c5539a5e37b",
         "etc\/dev-app\/OHellNo.php": "43d1fe58e1b9042b61964ff644416a62",
-        "src\/Composer\/Collector.php": "d1a7b054486f532123d8d6c5d333ac32",
-        "src\/Composer\/Item.php": "440616b66b6d868e31cff2ac8c23c711",
-        "src\/Composer\/Plugin.php": "ea1a2186f461c836306ff583fd672050",
+        "src\/Composer\/Collector.php": "1bd8b69512ff66c58d99192da8270339",
+        "src\/Composer\/Item.php": "99a0dcb2636f9eb8f1d0143448c6f16c",
+        "src\/Composer\/Plugin.php": "251d5adc200b6e2252febcced6ce83e6",
         "src\/Consumer.php": "c0e6dcaa53539473867a8382495de81f",
-        "src\/Consumer\/MammatusDevAppQueueBarViaRoundForNoopWithMammatusDevAppQueueBeerMessageAsVol.php": "7d51d17dbb3a3f430ea370a8a0f65caf",
-        "src\/Consumer\/MammatusDevAppQueueBarViaRoundForNoopWithMammatusDevAppQueueEmptyMessageAsLeeg.php": "28c36ae2650430f978e215ace9593a79",
-        "src\/Consumer\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessage.php": "ff7d6f07ea62f4feb397b03c1a9803d5",
-        "src\/Consumer\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessageAsNoop2.php": "ed34847a9604d2aa640e98685e241650",
-        "src\/Consumer\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessageAsNoop3.php": "6b7f2222a48c508f4d0b8b7b6b5872a0",
-        "src\/Consumer\/WorkerFactory\/MammatusDevAppQueueBarViaRoundForNoopWithMammatusDevAppQueueBeerMessageAsVol.php": "efeeea0997d17156a8a166f992787eb0",
-        "src\/Consumer\/WorkerFactory\/MammatusDevAppQueueBarViaRoundForNoopWithMammatusDevAppQueueEmptyMessageAsLeeg.php": "b7a404e6fd3d560cf586e92b58e4f5a4",
-        "src\/Consumer\/WorkerFactory\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessage.php": "40df057b0aea243d62fda628e651c3a4",
-        "src\/Consumer\/WorkerFactory\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessageAsNoop2.php": "2aaaddd12d4fa1c98b7844368c827447",
-        "src\/Consumer\/WorkerFactory\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessageAsNoop3.php": "678b5120ae5d46ad1048042a2c12a815",
+        "src\/Consumer\/MammatusDevAppQueueBarViaRoundForNoopWithMammatusDevAppQueueBeerMessageAsVol.php": "e65e1f64a9a49b4e7b86fd6f0d68d8b0",
+        "src\/Consumer\/MammatusDevAppQueueBarViaRoundForNoopWithMammatusDevAppQueueEmptyMessageAsLeeg.php": "f86f762426775cef9d3eab9e77508c92",
+        "src\/Consumer\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessage.php": "e87ecdbeddee13e399f0941b98a9646f",
+        "src\/Consumer\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessageAsNoop2.php": "2cbcefde457d9be0bb7404b9f6ec007f",
+        "src\/Consumer\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessageAsNoop3.php": "3b300a67dc8c90a0d3f81e0b069cb655",
+        "src\/Consumer\/WorkerFactory\/MammatusDevAppQueueBarViaRoundForNoopWithMammatusDevAppQueueBeerMessageAsVol.php": "85786b0e37ccabb9b77331adcfa1ad86",
+        "src\/Consumer\/WorkerFactory\/MammatusDevAppQueueBarViaRoundForNoopWithMammatusDevAppQueueEmptyMessageAsLeeg.php": "eec5235d6468ed483664cb35867800dd",
+        "src\/Consumer\/WorkerFactory\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessage.php": "a2118950736a7a616e609d2a0da5b0c9",
+        "src\/Consumer\/WorkerFactory\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessageAsNoop2.php": "e15184b1a0b73f1882f3aa8494590f82",
+        "src\/Consumer\/WorkerFactory\/MammatusDevAppQueueNoopViaPerformForNoopWithMammatusDevAppQueueEmptyMessageAsNoop3.php": "2d25177bf2b563463f5fb969d37b9fd3",
         "src\/Encoder\/JSON.php": "8729fd9756696866130567e5f81fa671",
         "src\/Hydrator.php": "d61742456e3d4fabf2544a4ad773f262",
-        "src\/Kubernetes\/Helm\/GroupAddons.php": "a1c8009c0556cdd70facbe0aca4ba164",
+        "src\/Kubernetes\/Helm\/GroupAddons.php": "f2b18c23f91d475d861b0fc96d4bfab9",
         "src\/LifeCycle\/CloseContext.php": "d5f3bcfe74f64363b257d852b9d52bfd",
         "src\/Message.php": "b256ad5e533130b92d429e11051df9e7",
         "src\/PHPSan\/ShipMonkDeadCode.php": "cd0a404b7d814ed4c17d090ed69afaa7",
-        "src\/Producer.php": "aecc1da5ab3b1a6faf4843a57f36bd2a",
+        "src\/Producer.php": "71e1af8910f9ee14dfb9db0f4369b3f0",
         "src\/Queue.php": "c6756b066b4dd4530a591927c96f60dc",
-        "src\/Terraform\/Queues.php": "eaabeec477d88efeb5f6ae841272ae59",
+        "src\/Terraform\/Queues.php": "befe4d4b66b0ed6b8b6731e1893739e4",
         "src\/TraceHeaders.php": "6fcfbede1312fe54ca36532e08a848a6",
         "src\/Worker.php": "3273363b4a5f89ad96d7f285b845264c",
-        "vendor\/mammatus\/app\/src\/App.php": "cc68805fd3bd51275889d8a92fa743fd",
+        "vendor\/mammatus\/app\/src\/App.php": "047f5276c94e429a6fc60eb59a43db81",
         "vendor\/mammatus\/app\/src\/App\/Group.php": "cd34173e59d4b29c6ac9ecc2c3071a8b",
-        "vendor\/mammatus\/app\/src\/Boot.php": "2a8640f3d3f2fbefadefa47dff6c78f8",
-        "vendor\/mammatus\/app\/src\/Boot\/FallBackToEchoWhenEventLoopCompletesItsLoop.php": "da267ae29b611e9393d72fa208749072",
+        "vendor\/mammatus\/app\/src\/Boot.php": "933776a909f7fed17fca5c1967eccd38",
+        "vendor\/mammatus\/app\/src\/Boot\/FallBackToEchoWhenEventLoopCompletesItsLoop.php": "d49351b2b60f333623185317404985ad",
         "vendor\/mammatus\/app\/src\/Build.php": "c0761c8f5da04514f1df6e3065c1733e",
         "vendor\/mammatus\/app\/src\/ConfigurationLocator.php": "b21e4687a1fe0d16d18c22731c688a1a",
         "vendor\/mammatus\/app\/src\/Container\/Defaults.php": "c5945c02053e87a5293a3c0be048afe1",
@@ -424,19 +433,20 @@
         "vendor\/mammatus\/app\/src\/Contracts\/Argv.php": "1a1e4e79c87a167401b45fd3533cf0f8",
         "vendor\/mammatus\/app\/src\/Contracts\/Bootable.php": "cd4c975b8d1e22aabfbc9b0aa77f5d6e",
         "vendor\/mammatus\/app\/src\/LifeCycle\/Container.php": "0305fef0bc48d181b68d77521b757887",
+        "vendor\/mammatus\/app\/src\/LifeCycle\/Intel.php": "d6953791f41008740f63ccf9972cea7a",
         "vendor\/mammatus\/app\/src\/LifeCycle\/Output.php": "7c771f6a3293360c0391b9f99edfd2b8",
-        "vendor\/mammatus\/app\/src\/LifeCycle\/Signals.php": "e516360daa307b95ae405c71c04040bb",
+        "vendor\/mammatus\/app\/src\/LifeCycle\/Signals.php": "2999ac54dbffa49fa430e50f3b408d47",
         "vendor\/mammatus\/app\/src\/Run.php": "0fa8a2f3f0a2734bb1801a42f2d1f4e4",
         "vendor\/mammatus\/groups\/src\/Attributes\/Group.php": "1159739f275dc8ea824f6fd04e85890a",
         "vendor\/mammatus\/groups\/src\/Composer\/Collector.php": "f1d749f47bd0a06f11e737b7a2e5160e",
         "vendor\/mammatus\/groups\/src\/Composer\/Group.php": "2fd8fc941a2fde4eebe75a1f15a09123",
         "vendor\/mammatus\/groups\/src\/Composer\/LifeCycleHandler.php": "46de6d94b4b24b44589a51f4053560ee",
-        "vendor\/mammatus\/groups\/src\/Composer\/Plugin.php": "d0494fc56d46d527dc6348eaef654c52",
+        "vendor\/mammatus\/groups\/src\/Composer\/Plugin.php": "1965e255b5690aa72fe56f979b977242",
         "vendor\/mammatus\/groups\/src\/Contracts\/LifeCycleHandler.php": "1f39df26c218f4c6f9d937a586921fe9",
         "vendor\/mammatus\/groups\/src\/Fallback\/DealingWIthLife.php": "a204e15a4b3c05e743fc64cecd91c563",
-        "vendor\/mammatus\/groups\/src\/Groups.php": "c8dc970827dc570514b0d37c243b7964",
+        "vendor\/mammatus\/groups\/src\/Groups.php": "443d5bf01bef4aed4fa95e18e66d4552",
         "vendor\/mammatus\/groups\/src\/PHPSan\/ShipMonkDeadCode.php": "7c4ae3abfb33687be93ead4fb88a5342",
-        "vendor\/mammatus\/groups\/src\/SpawnDaemons.php": "6ccbeb628c736626fff954f97b0d1c2a",
+        "vendor\/mammatus\/groups\/src\/SpawnDaemons.php": "efe95059ebe9008f4c442a288368e4c6",
         "vendor\/mammatus\/kubernetes-events\/src\/Helm\/Values.php": "9c60541d631b204d40216fdb88efe77f",
         "vendor\/mammatus\/kubernetes-events\/src\/Helm\/Values\/Groups.php": "c2db45949d9367fa04a695e04284fc45",
         "vendor\/mammatus\/kubernetes-events\/src\/Helm\/Values\/Groups\/Group.php": "cb3a3cadeb72100f69c609be6e32d56d",
@@ -455,8 +465,8 @@
         "vendor\/wyrihaximus\/broadcast\/src\/Dummy\/AsyncListener.php": "637ba799e7ae0795a0d3bbb8042dd60c",
         "vendor\/wyrihaximus\/broadcast\/src\/Dummy\/Event.php": "eee7243b959b042edda703bee019fb49",
         "vendor\/wyrihaximus\/broadcast\/src\/Dummy\/Listener.php": "5233f4f45b2017ab27c3b06cb470f3a7",
-        "vendor\/wyrihaximus\/broadcast\/src\/Generated\/AbstractListenerProvider.php": "2cc7907c6c80cd18759b9078a44517d5",
+        "vendor\/wyrihaximus\/broadcast\/src\/Generated\/AbstractListenerProvider.php": "91fd2090d34d23348743a796418464ba",
         "vendor\/wyrihaximus\/broadcast\/src\/PHPSan\/ShipMonkDeadCode.php": "b84f4bdbbd1605b7f6eefe6011a816f1"
     },
-    "installedJsonHash": "f1f02cde46f862e27bfac9d439106ffc"
+    "installedJsonHash": "993364d40cc2754aec680cac4aa3b6b2"
 }

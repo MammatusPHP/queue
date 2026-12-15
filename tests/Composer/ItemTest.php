@@ -39,9 +39,10 @@ final class ItemTest extends TestCase
                 ),
             ),
             Type::Normal,
+            true,
         );
         self::assertSame(
-            '{"hash":"brownie","class":"Mammatus\\\\DevApp\\\\Queue\\\\Noop","method":"perform","dtoClass":"Mammatus\\\\DevApp\\\\Queue\\\\EmptyMessage","generatedIndex":"queue-worker-space-cake","generateClassesClassNameSuffix":"SpaceCake","groupName":"queue-worker-space-cake","consumer":{"addOns":[{"type":"container","helper":"mammatus.container.resources","arguments":{"cpu":"666m","memory":"3072Mi"}}],"friendlyName":"test","queue":"test","dtoClass":"Mammatus\\\\DevApp\\\\Queue\\\\EmptyMessage","concurrency":1337},"type":"normal"}',
+            '{"hash":"brownie","class":"Mammatus\\\\DevApp\\\\Queue\\\\Noop","method":"perform","dtoClass":"Mammatus\\\\DevApp\\\\Queue\\\\EmptyMessage","generatedIndex":"queue-worker-space-cake","generateClassesClassNameSuffix":"SpaceCake","groupName":"queue-worker-space-cake","consumer":{"addOns":[{"type":"container","helper":"mammatus.container.resources","arguments":{"cpu":"666m","memory":"3072Mi"}}],"friendlyName":"test","queue":"test","dtoClass":"Mammatus\\\\DevApp\\\\Queue\\\\EmptyMessage","concurrency":1337},"type":"normal","singleActiveConsumer":true}',
             json_encode($item),
         );
     }

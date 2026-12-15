@@ -17,7 +17,7 @@ use WyriHaximus\Composer\GenerativePluginTooling\Helper\TwigFile;
 use WyriHaximus\Composer\GenerativePluginTooling\Item as ItemContract;
 use WyriHaximus\Composer\GenerativePluginTooling\LogStages;
 
-use function array_values;
+use function array_keys;
 use function ksort;
 use function md5;
 use function serialize;
@@ -71,7 +71,8 @@ final class Plugin implements GenerativePlugin
                 continue;
             }
 
-            $queues[$item->consumer->queue] = $item->consumer->queue;
+            // One worker with the attribute is enough, because it applies to the whole queue
+            $queues[$item->consumer->queue] = $item->singleActiveConsumer || ($queues[$item->consumer->queue] ?? false);
             $map[$item->dtoClass]           = [
                 'dtoClass' => $item->dtoClass,
                 'queue' => $item->consumer->queue,
@@ -111,7 +112,7 @@ final class Plugin implements GenerativePlugin
         TwigFile::render(
             $rootPath . '/etc/generated_templates/TerraformQueueList.php.twig',
             $rootPath . '/src/Terraform/Queues.php',
-            ['queues' => array_values($queues)],
+            ['queues' => array_keys($queues), 'singleActiveConsumerQueues' => array_keys($queues, true, true)],
         );
 
         File::write(

@@ -23,6 +23,7 @@ use Mammatus\Tests\Queue\Composer\Fixture\NoFriendlyNameWorker;
 use Mammatus\Tests\Queue\Composer\Fixture\NonWorkDtoWorker;
 use Mammatus\Tests\Queue\Composer\Fixture\OnlyConsumersWorker;
 use Mammatus\Tests\Queue\Composer\Fixture\SanitizedGroupNameWorker;
+use Mammatus\Tests\Queue\Composer\Fixture\SingleActiveConsumerWorker;
 use Mammatus\Tests\Queue\Composer\Fixture\SplitOutWorker;
 use Mammatus\Tests\Queue\Composer\Fixture\TwoParameterBeforeOneParameterWorker;
 use Mammatus\Tests\Queue\Composer\Fixture\UnionNonWorkFirstWorker;
@@ -32,6 +33,7 @@ use Realodix\ChangeCase\ChangeCase;
 use Roave\BetterReflection\Reflection\ReflectionClass;
 use WyriHaximus\TestUtilities\TestCase;
 
+use function array_column;
 use function md5;
 use function str_replace;
 
@@ -72,6 +74,27 @@ final class CollectorTest extends TestCase
             self::assertSame($expectedType, $item->type);
             self::assertContains($item->dtoClass, [EmptyMessage::class, BeerMessage::class]);
         }
+    }
+
+    /** @return iterable<string, array{class-string, list<bool>}> */
+    public static function singleActiveConsumerProvider(): iterable
+    {
+        yield 'with the attribute' => [SingleActiveConsumerWorker::class, [true, true]];
+        yield 'without the attribute' => [SplitOutWorker::class, [false]];
+    }
+
+    /**
+     * @param class-string $className
+     * @param list<bool>   $expected
+     */
+    #[Test]
+    #[DataProvider('singleActiveConsumerProvider')]
+    public function collectSingleActiveConsumer(string $className, array $expected): void
+    {
+        /** @var list<Item> $items */
+        $items = [...new Collector()->collect(ReflectionClass::createFromName($className))];
+
+        self::assertSame($expected, array_column($items, 'singleActiveConsumer'));
     }
 
     #[Test]
