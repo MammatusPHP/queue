@@ -13,7 +13,7 @@ This package has two sides:
 - A `Producer` class: serializes DTOs, encodes them, and sends them to the correct queue
 - A `Hydrator` class: EventSauce object hydrator for all DTOs
 - Kubernetes Helm `GroupAddons`: adds worker add-ons to Helm values
-- Terraform queue list: registers queue names as Terraform variables
+- Terraform queue list: registers queue names in the `mammatus_queue_list` Terraform variable
 
 **Runtime:** The `Consumer` class polls queues, decodes messages, hydrates them into DTOs, and invokes the worker method. It supports concurrency, OpenTelemetry tracing, and structured logging.
 
@@ -83,6 +83,54 @@ final class MultiWorker implements Worker
 ```
 
 Worker methods must be public and accept exactly one parameter, with a type implementing `Mammatus\Queue\Contracts\Work`. The plugin supports union types, and matches each type in the union against the `dtoClass` in the `#[Consumer]` attribute.
+
+### One active consumer per queue
+
+By default every consumer on a queue gets messages, including those in other pods. When the order of the messages matters, add `#[SingleActiveConsumer]` to the worker:
+
+```php
+use Mammatus\Queue\Attributes\Consumer;
+use Mammatus\Queue\Attributes\SingleActiveConsumer;
+use Mammatus\Queue\Contracts\Worker;
+
+#[SingleActiveConsumer]
+#[Consumer(friendlyName: 'my-worker', queue: 'my-queue', dtoClass: MyMessage::class, concurrency: 1)]
+final class MyWorker implements Worker
+{
+    public function handle(MyMessage $work): void
+    {
+        // Process the messages one by one
+    }
+}
+```
+
+[RabbitMQ](https://www.rabbitmq.com/docs/consumers#single-active-consumer) then picks one consumer per queue, and the next one takes over when that one goes away. The attribute doesn't do that by itself: it lists the queues of the worker in the `mammatus_single_active_consumer_queue_list` Terraform variable, and your Terraform has to create them with `x-single-active-consumer`:
+
+```hcl
+variable "mammatus_single_active_consumer_queue_list" {
+  description = "The queues that hand their messages to one consumer at a time"
+  type        = set(string)
+  default     = []
+}
+
+resource "rabbitmq_queue" "queues" {
+  for_each = var.mammatus_queue_list
+  name     = each.value
+
+  settings {
+    durable = true
+    arguments_json = jsonencode(merge(
+      { "x-queue-type" = "quorum" },
+      contains(var.mammatus_single_active_consumer_queue_list, each.value) ? { "x-single-active-consumer" = true } : {},
+    ))
+  }
+}
+```
+
+Keep in mind:
+
+- RabbitMQ can't change this on an existing queue, so Terraform deletes the queue with the messages in it and creates a new one. Renaming the queue does the same, so let it run empty first.
+- One consumer on the queue gets all the messages, so give the queue one `#[Consumer]` with a `concurrency` of `1`.
 
 ## Defining messages
 

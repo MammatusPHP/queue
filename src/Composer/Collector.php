@@ -8,6 +8,7 @@ use Mammatus\Groups\Type;
 use Mammatus\Kubernetes\Attributes\SplitOut;
 use Mammatus\Queue\Attributes\Consumer;
 use Mammatus\Queue\Attributes\Consumers;
+use Mammatus\Queue\Attributes\SingleActiveConsumer;
 use Mammatus\Queue\Contracts\Work;
 use Realodix\ChangeCase\ChangeCase;
 use Roave\BetterReflection\Reflection\ReflectionClass;
@@ -124,6 +125,7 @@ final class Collector implements ItemCollector
                         str_replace(['.', '_'], '-', 'queue-worker-' . $attribute->queue . '-' . ($attribute->friendlyName !== '' ? $attribute->friendlyName : $hash)),
                         $attribute,
                         array_key_exists(SplitOut::class, $attributes) ? Type::Normal : Type::Daemon,
+                        array_key_exists(SingleActiveConsumer::class, $attributes),
                     );
                 }
             }

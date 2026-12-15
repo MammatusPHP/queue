@@ -1773,6 +1773,8 @@ imageavif
 imagebmp
 imagechar
 imagecharup
+imagecolorallocate
+imagecolorallocatealpha
 imagecolorat
 imagecolordeallocate
 imagecolormatch
@@ -2139,6 +2141,7 @@ ldap_get_entries
 ldap_get_option
 ldap_get_values
 ldap_get_values_len
+ldap_list
 ldap_mod_add
 ldap_mod_del
 ldap_mod_replace
@@ -2146,8 +2149,10 @@ ldap_modify_batch
 ldap_next_attribute
 ldap_parse_exop
 ldap_parse_result
+ldap_read
 ldap_rename
 ldap_sasl_bind
+ldap_search
 ldap_set_option
 ldap_unbind
 league

@@ -20,5 +20,17 @@ final class Queues implements Listener
                 ],
             ),
         );
+        {% if singleActiveConsumerQueues is not empty %}
+        $variables->add(
+            new Entry(
+                'mammatus_single_active_consumer_queue_list',
+                [
+                    {% for queue in singleActiveConsumerQueues %}
+                    '{{ queue }}',
+                    {% endfor %}
+                ],
+            ),
+        );
+        {% endif %}
     }
 }

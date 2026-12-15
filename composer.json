@@ -14,7 +14,7 @@
     "mammatus/kubernetes-contracts": "^1.1.0",
     "mammatus/kubernetes-events": "^5.0.0",
     "mammatus/life-cycle-events": "^2.3.0",
-    "mammatus/queue-attributes": "^0.2.0",
+    "mammatus/queue-attributes": "^0.2.1",
     "mammatus/queue-contracts": "^0.1.0",
     "mammatus/terraform-events": "^0.1.1",
     "open-telemetry/api": "^1.11.0",

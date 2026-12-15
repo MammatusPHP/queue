@@ -10,6 +10,8 @@ use Mammatus\DevApp\Queue\Noop;
 use Mammatus\Queue\Composer\Collector;
 use Mammatus\Queue\Composer\Item;
 use Mammatus\Queue\Composer\Plugin;
+use Mammatus\Tests\Queue\Composer\Fixture\SanitizedGroupNameWorker;
+use Mammatus\Tests\Queue\Composer\Fixture\SingleActiveConsumerWorker;
 use Mammatus\Tests\Queue\Composer\Fixture\SplitOutWorker;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -26,6 +28,7 @@ use function glob;
 use function mkdir;
 use function preg_match;
 use function strpos;
+use function substr_count;
 use function touch;
 use function unlink;
 
@@ -129,6 +132,37 @@ final class PluginTest extends TestCase
         self::assertIsString($producerContents);
 
         self::assertStringContainsString(EmptyMessage::class . '::class', $producerContents);
+    }
+
+    /** @return iterable<string, array{list<class-string>, int}> */
+    public static function provideSingleActiveConsumers(): iterable
+    {
+        yield 'a worker with it shares a queue with ones without it, next to another queue' => [[SanitizedGroupNameWorker::class, SplitOutWorker::class, SingleActiveConsumerWorker::class, Noop::class], 1];
+        yield 'no worker has it' => [[Noop::class], 0];
+    }
+
+    /**
+     * Without the attribute there is no variable, because Terraform warns about the ones a project doesn't declare
+     *
+     * @param list<class-string> $workers
+     */
+    #[Test]
+    #[DataProvider('provideSingleActiveConsumers')]
+    public function compileListsTheQueuesWithASingleActiveConsumer(array $workers, int $expectedCount): void
+    {
+        $tmpDir = $this->setUpCompileProject();
+        $items  = [];
+        foreach ($workers as $worker) {
+            $items = [...$items, ...new Collector()->collect(ReflectionClass::createFromName($worker))];
+        }
+
+        new Plugin()->compile($tmpDir, ...$items);
+
+        /** @phpstan-ignore wyrihaximus.reactphp.blocking.function.fileGetContents */
+        $terraformContents = file_get_contents($tmpDir . 'src' . DIRECTORY_SEPARATOR . 'Terraform' . DIRECTORY_SEPARATOR . 'Queues.php');
+        self::assertIsString($terraformContents);
+        self::assertSame($expectedCount, substr_count($terraformContents, 'mammatus_single_active_consumer_queue_list'));
+        self::assertSame($expectedCount, preg_match("/'mammatus_single_active_consumer_queue_list',\\s+\\[\\s+'noop',\\s+'zebra',\\s+\\]/", $terraformContents));
     }
 
     #[Test]

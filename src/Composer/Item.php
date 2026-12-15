@@ -22,10 +22,11 @@ final readonly class Item implements ItemContract, JsonSerializable
         public string $groupName,
         public Consumer $consumer,
         public Type $type,
+        public bool $singleActiveConsumer,
     ) {
     }
 
-    /** @return array{hash: string, class: class-string, method: string, dtoClass: string, generatedIndex: string, generateClassesClassNameSuffix: string, groupName: string, consumer: Consumer, type: string} */
+    /** @return array{hash: string, class: class-string, method: string, dtoClass: string, generatedIndex: string, generateClassesClassNameSuffix: string, groupName: string, consumer: Consumer, type: string, singleActiveConsumer: bool} */
     public function jsonSerialize(): array
     {
         return [
@@ -38,6 +39,7 @@ final readonly class Item implements ItemContract, JsonSerializable
             'groupName' => $this->groupName,
             'consumer' => $this->consumer,
             'type' => $this->type->value,
+            'singleActiveConsumer' => $this->singleActiveConsumer,
         ];
     }
 }
