@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "416a4f66f895aa9c1e93ed38985700e6",
+    "content-hash": "0522b58ef940594610a40d567f803771",
     "packages": [
         {
             "name": "bramus/ansi-php",
@@ -5781,16 +5781,16 @@
         },
         {
             "name": "bunny/bunny",
-            "version": "v0.6.0-beta.1",
+            "version": "v0.6.0-alpha.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jakubkulhan/bunny.git",
-                "reference": "da1c7aa3ff71da16c4aaec6ee51d2bf1386b2752"
+                "reference": "29d675881b58f8c6a24872b4837fcb097b566024"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jakubkulhan/bunny/zipball/da1c7aa3ff71da16c4aaec6ee51d2bf1386b2752",
-                "reference": "da1c7aa3ff71da16c4aaec6ee51d2bf1386b2752",
+                "url": "https://api.github.com/repos/jakubkulhan/bunny/zipball/29d675881b58f8c6a24872b4837fcb097b566024",
+                "reference": "29d675881b58f8c6a24872b4837fcb097b566024",
                 "shasum": ""
             },
             "require": {
@@ -5848,10 +5848,10 @@
             ],
             "support": {
                 "issues": "https://github.com/jakubkulhan/bunny/issues",
-                "source": "https://github.com/jakubkulhan/bunny/tree/v0.6.0-beta.1"
+                "source": "https://github.com/jakubkulhan/bunny/tree/v0.6.0-alpha.4"
             },
-            "time": "2026-11-27T19:10:43+00:00",
-            "published-time": "2026-11-29T16:42:16+00:00"
+            "time": "2026-08-03T18:56:22+00:00",
+            "published-time": "2026-08-03T19:38:43+00:00"
         },
         {
             "name": "colinodell/json5",
@@ -15319,7 +15319,7 @@
     "minimum-stability": "stable",
     "stability-flags": {
         "bbqueue/bunny": 20,
-        "bunny/bunny": 20
+        "bunny/bunny": 15
     },
     "prefer-stable": false,
     "prefer-lowest": false,
