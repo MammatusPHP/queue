@@ -41,7 +41,7 @@
     "bunny/bunny": "0.6.0-alpha.4@dev || 0.6.0-beta.1@dev",
     "shipmonk/dead-code-detector": "^0.14.1 || ^0.15.0 || ^1.0.0",
     "wyrihaximus/async-test-utilities": "^14.10.0",
-    "wyrihaximus/makefiles": "^0.16.3"
+    "wyrihaximus/makefiles": "^0.16.4"
   },
   "suggest": {
     "shipmonk/dead-code-detector": "This package supports ^1 || ^0.15 || ^0.14.1 by hooking in and marking all listeners as alive"
