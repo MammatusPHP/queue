@@ -554,6 +554,10 @@ after_last
 after_last_ci
 agent-detector
 all
+allocation_count_fail_on
+allocation_count_get
+allocation_count_is_available
+allocation_count_reset
 always_assert
 andanyotherargs
 andanyothers
@@ -870,6 +874,7 @@ bool
 boolval
 both
 bounded
+boundwize
 box
 boyscout
 bramus
@@ -1200,12 +1205,9 @@ dechex
 decoct
 decode
 decorate
-deep-copy
-deep_copy
 deepclone_from_array
 deepclone_hydrate
 deepclone_to_array
-deepcopy
 default
 default_timezone
 define
@@ -2098,6 +2100,7 @@ json_last_error
 json_last_error_msg
 json_validate
 jsonlint
+jsonrecast
 justinrainbow
 key
 key_exists
@@ -2367,7 +2370,6 @@ mutable_map
 mutable_set
 mutable_vector
 mutator
-myclabs
 mysql_close
 mysql_connect
 mysql_create_db
@@ -3591,6 +3593,8 @@ strtolower
 strtotime
 strtoupper
 strtr
+structarmed
+structarmed-config
 strval
 subagent
 subagents
