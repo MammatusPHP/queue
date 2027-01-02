@@ -180,7 +180,7 @@ Do not edit these files manually; they will be overwritten on the next Composer 
 
 The MIT License (MIT)
 
-Copyright © 2026 Cees-Jan Kiewiet
+Copyright © 2027 Cees-Jan Kiewiet
 
 <!-- vale proselint.CurlyQuotes = NO -->
 <!-- vale write-good = NO -->
